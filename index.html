@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECL Mariani Agroenergia — Bioenergia de Ribeirão Preto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1F3D2B;
+    --green-mid:#2E5A3E;
+    --parchment:#EFE7D8;
+    --parchment-soft:#F7F2E7;
+    --soil:#3D2717;
+    --gold:#C89B3C;
+    --ember:#C6551D;
+    --line:rgba(61,39,23,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment-soft);
+    color:var(--soil);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;color:var(--green-deep);letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,242,231,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1120px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-text{line-height:1.05;}
+  .brand-text .name{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--green-deep);}
+  .brand-text .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--ember);text-transform:uppercase;}
+  .nav-links{display:flex;gap:36px;font-size:14.5px;font-weight:500;}
+  .nav-links a{color:var(--soil);opacity:0.75;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-deep);color:var(--parchment-soft);
+    padding:11px 22px;border-radius:3px;font-size:14px;font-weight:600;
+    transition:background .2s, transform .2s;
+    border:none;cursor:pointer;font-family:'Work Sans',sans-serif;
+  }
+  .btn:hover{background:var(--green-mid);transform:translateY(-1px);}
+  .btn-outline{background:transparent;border:1.5px solid var(--soil);color:var(--soil);}
+  .btn-outline:hover{background:var(--soil);color:var(--parchment-soft);}
+
+  /* HERO */
+  .hero{padding:88px 0 60px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--ember);margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1.5px;background:var(--ember);display:inline-block;}
+  h1.headline{font-size:clamp(36px,4.6vw,58px);line-height:1.06;margin-bottom:22px;}
+  h1.headline em{font-style:normal;color:var(--ember);}
+  .hero-sub{font-size:17px;line-height:1.65;color:var(--soil);opacity:0.82;max-width:480px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-art{position:relative;}
+  .stalk-svg{width:100%;height:auto;}
+
+  /* section rhythm — cut-cane divider */
+  .cane-divider{display:flex;align-items:center;gap:6px;margin:0 0 40px;}
+  .cane-divider .bit{width:4px;height:22px;background:var(--green-mid);border-radius:1px;opacity:0.35;}
+  .cane-divider .bit:nth-child(3n){background:var(--ember);opacity:0.6;}
+  .cane-divider .rule{flex:1;height:1px;background:var(--line);}
+
+  section{padding:76px 0;}
+  .section-head{max-width:620px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px;}
+  .section-head p{font-size:16px;line-height:1.65;opacity:0.78;}
+
+  /* SOBRE */
+  .sobre-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+  .sobre-grid p{font-size:16.5px;line-height:1.75;opacity:0.85;margin-bottom:16px;}
+  .stat-strip{display:flex;flex-direction:column;gap:22px;border-left:2px solid var(--line);padding-left:24px;}
+  .stat-strip .item h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--ember);text-transform:uppercase;margin-bottom:6px;font-weight:500;}
+  .stat-strip .item p{font-size:14.5px;line-height:1.55;opacity:0.78;}
+
+  /* SOLUÇÕES */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .card{
+    background:var(--parchment);border:1px solid var(--line);border-radius:4px;
+    padding:32px 26px;transition:transform .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .card .icon{width:38px;height:38px;margin-bottom:20px;}
+  .card h3{font-size:19px;margin-bottom:10px;color:var(--green-deep);}
+  .card p{font-size:14.5px;line-height:1.6;opacity:0.78;}
+
+  /* SUSTENTABILIDADE */
+  .sustent{background:var(--green-deep);color:var(--parchment-soft);border-radius:6px;padding:64px;position:relative;overflow:hidden;}
+  .sustent .section-head h2{color:var(--parchment-soft);}
+  .sustent .section-head p{color:var(--parchment-soft);opacity:0.8;}
+  .loop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2;}
+  .loop-item{border-top:1.5px solid rgba(239,231,216,0.3);padding-top:16px;}
+  .loop-item .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+  .loop-item p{font-size:14px;line-height:1.55;opacity:0.85;}
+
+  /* CONTATO */
+  .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .info-card{background:var(--parchment);border:1px solid var(--line);border-radius:4px;padding:36px;}
+  .info-card .row{margin-bottom:20px;}
+  .info-card .row:last-child{margin-bottom:0;}
+  .info-card .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);margin-bottom:5px;}
+  .info-card .val{font-size:15.5px;line-height:1.5;font-weight:500;color:var(--green-deep);}
+  .info-card .val.mono{color:var(--soil);font-weight:400;}
+
+  form{display:flex;flex-direction:column;gap:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--soil);}
+  .field input,.field textarea{
+    width:100%;border:1.5px solid var(--line);background:var(--parchment-soft);
+    padding:12px 14px;font-family:'Work Sans',sans-serif;font-size:14.5px;border-radius:3px;color:var(--soil);
+    transition:border-color .2s;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--green-mid);}
+  .field textarea{resize:vertical;min-height:96px;}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;}
+  .footer-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;}
+  .footer-legal{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;opacity:0.65;}
+  .footer-legal strong{color:var(--green-deep);opacity:1;}
+
+  @media (max-width:860px){
+    .hero-grid,.sobre-grid,.contato-grid{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .loop-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+    .sustent{padding:40px 24px;}
+    .hero-art{order:-1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  .grow{animation:grow 1.4s ease-out forwards;transform-origin:bottom;}
+  @keyframes grow{from{transform:scaleY(0);opacity:0;}to{transform:scaleY(1);opacity:1;}}
+  .pulse-line{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .6s forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" rx="4" fill="#1F3D2B"/>
+        <path d="M9 25V13c0-2 1.5-3.5 3.5-3.5S16 11 16 13" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 25V15c0-2 1.5-3.5 3.5-3.5S25 13 25 15" stroke="#EFE7D8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="name">ECL Mariani</div>
+        <div class="tag">Agroenergia</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#sustentabilidade">Sustentabilidade</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="#contato" class="btn">Fale conosco</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Agroenergia · Ribeirão Preto, SP</div>
+          <h1 class="headline">Da lavoura de cana à energia que <em>move o Brasil.</em></h1>
+          <p class="hero-sub">A ECL Mariani Agroenergia transforma biomassa da cadeia sucroenergética — bagaço, palha e resíduos — em bioeletricidade, biocombustíveis e biogás, no coração do maior polo agroindustrial do país.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn">Fale com nossa equipe</a>
+            <a href="#solucoes" class="btn btn-outline">Ver soluções</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg class="stalk-svg" viewBox="0 0 420 380" fill="none">
+            <g class="grow" style="animation-delay:.1s">
+              <rect x="70" y="140" width="10" height="200" rx="3" fill="#2E5A3E"/>
+              <rect x="70" y="140" width="10" height="10" fill="#C89B3C"/>
+              <rect x="70" y="190" width="10" height="10" fill="#C89B3C"/>
+              <rect x="70" y="240" width="10" height="10" fill="#C89B3C"/>
+              <rect x="70" y="290" width="10" height="10" fill="#C89B3C"/>
+            </g>
+            <g class="grow" style="animation-delay:.25s">
+              <rect x="130" y="90" width="10" height="250" rx="3" fill="#1F3D2B"/>
+              <rect x="130" y="90" width="10" height="10" fill="#C6551D"/>
+              <rect x="130" y="150" width="10" height="10" fill="#C6551D"/>
+              <rect x="130" y="210" width="10" height="10" fill="#C6551D"/>
+              <rect x="130" y="270" width="10" height="10" fill="#C6551D"/>
+            </g>
+            <g class="grow" style="animation-delay:.4s">
+              <rect x="190" y="60" width="10" height="280" rx="3" fill="#2E5A3E"/>
+              <rect x="190" y="60" width="10" height="10" fill="#C89B3C"/>
+              <rect x="190" y="130" width="10" height="10" fill="#C89B3C"/>
+              <rect x="190" y="200" width="10" height="10" fill="#C89B3C"/>
+              <rect x="190" y="270" width="10" height="10" fill="#C89B3C"/>
+            </g>
+            <g class="grow" style="animation-delay:.15s">
+              <rect x="250" y="120" width="10" height="220" rx="3" fill="#1F3D2B"/>
+              <rect x="250" y="120" width="10" height="10" fill="#C6551D"/>
+              <rect x="250" y="180" width="10" height="10" fill="#C6551D"/>
+              <rect x="250" y="240" width="10" height="10" fill="#C6551D"/>
+              <rect x="250" y="300" width="10" height="10" fill="#C6551D"/>
+            </g>
+            <g class="grow" style="animation-delay:.32s">
+              <rect x="310" y="100" width="10" height="240" rx="3" fill="#2E5A3E"/>
+              <rect x="310" y="100" width="10" height="10" fill="#C89B3C"/>
+              <rect x="310" y="160" width="10" height="10" fill="#C89B3C"/>
+              <rect x="310" y="220" width="10" height="10" fill="#C89B3C"/>
+              <rect x="310" y="280" width="10" height="10" fill="#C89B3C"/>
+            </g>
+            <path class="pulse-line" d="M40 355 H120 L140 320 L165 380 L190 300 L215 355 H380" stroke="#C6551D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="cane-divider">
+        <div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div>
+        <div class="rule"></div>
+      </div>
+      <div class="sobre-grid">
+        <div>
+          <h2 style="font-size:clamp(24px,2.8vw,32px);margin-bottom:18px;">Sediada em Ribeirão Preto, o berço da cana-de-açúcar</h2>
+          <p>A ECL Mariani Agroenergia atua a partir de Ribeirão Preto (SP), região reconhecida como um dos maiores polos sucroenergéticos do mundo, com acesso direto às usinas, fornecedores e cooperativas que sustentam a cadeia produtiva da cana.</p>
+          <p>Nosso trabalho conecta o que a lavoura já produz — bagaço, palha, vinhaça e demais coprodutos — a soluções energéticas de menor impacto, pensadas para o produtor e para a indústria que dependem dessa cadeia todos os dias.</p>
+        </div>
+        <div class="stat-strip">
+          <div class="item">
+            <h3>Localização</h3>
+            <p>Nova Aliança, Ribeirão Preto — SP, no eixo agroindustrial de Barretos, Sertãozinho e Jaboticabal.</p>
+          </div>
+          <div class="item">
+            <h3>Cadeia produtiva</h3>
+            <p>Integração com cana-de-açúcar, biomassa florestal e resíduos agroindustriais.</p>
+          </div>
+          <div class="item">
+            <h3>Foco</h3>
+            <p>Bioeletricidade, biocombustíveis e biogás como frentes complementares de energia renovável.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solucoes">
+    <div class="wrap">
+      <div class="cane-divider">
+        <div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div>
+        <div class="rule"></div>
+      </div>
+      <div class="section-head">
+        <h2>Soluções em agroenergia</h2>
+        <p>Três frentes de atuação, todas partindo do mesmo princípio: aproveitar o que a terra já oferece.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <svg class="icon" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="17" stroke="#C89B3C" stroke-width="2"/><path d="M12 22c2-6 5-9 7-9s5 3 7 9" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Bioeletricidade</h3>
+          <p>Geração de energia elétrica a partir da queima controlada de bagaço e palha de cana, aproveitando um coproduto que já existe na usina.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 38 38" fill="none"><rect x="10" y="8" width="18" height="24" rx="2" stroke="#C6551D" stroke-width="2"/><path d="M14 16h10M14 21h10M14 26h6" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Biocombustíveis</h3>
+          <p>Suporte técnico e comercial na cadeia de etanol e biocombustíveis derivados da cana, do campo até a distribuição.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 38 38" fill="none"><path d="M19 6c4 6 8 10 8 15a8 8 0 1 1-16 0c0-5 4-9 8-15Z" stroke="#2E5A3E" stroke-width="2"/></svg>
+          <h3>Biogás &amp; biometano</h3>
+          <p>Conversão de vinhaça e resíduos orgânicos em biogás, com potencial de uso energético ou upgrade a biometano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sustentabilidade">
+    <div class="wrap">
+      <div class="sustent">
+        <div class="section-head">
+          <h2>Um ciclo, não um descarte</h2>
+          <p>A agroenergia parte de um princípio simples: o que sobra da colheita não precisa ser resíduo — pode ser energia.</p>
+        </div>
+        <div class="loop-grid">
+          <div class="loop-item">
+            <div class="lbl">Colheita</div>
+            <p>A cana é colhida e processada nas usinas da região.</p>
+          </div>
+          <div class="loop-item">
+            <div class="lbl">Coproduto</div>
+            <p>Bagaço, palha e vinhaça deixam de ser descarte e viram matéria-prima.</p>
+          </div>
+          <div class="loop-item">
+            <div class="lbl">Conversão</div>
+            <p>Esses materiais são transformados em eletricidade, combustível ou biogás.</p>
+          </div>
+          <div class="loop-item">
+            <div class="lbl">Retorno</div>
+            <p>A energia gerada volta para a própria cadeia produtiva e para a rede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="cane-divider">
+        <div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div>
+        <div class="rule"></div>
+      </div>
+      <div class="section-head">
+        <h2>Fale com a gente</h2>
+        <p>Quer entender como aplicar agroenergia na sua operação? Deixe seus dados e retornamos o contato.</p>
+      </div>
+      <div class="contato-grid">
+        <div class="info-card">
+          <div class="row">
+            <div class="lbl">Razão social</div>
+            <div class="val">ECL MARIANI AGROENERGIA LTDA</div>
+          </div>
+          <div class="row">
+            <div class="lbl">CNPJ</div>
+            <div class="val mono">67.647.947/0001-60</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Endereço</div>
+            <div class="val mono">R. Marcos Markarian, 615<br>Bairro Nova Aliança<br>CEP 14026-583<br>Ribeirão Preto — SP</div>
+          </div>
+          <div class="row">
+            <div class="lbl">E-mail</div>
+            <div class="val mono"><a href="mailto:mariani.junior@eclmariani.com.br">mariani.junior@eclmariani.com.br</a></div>
+          </div>
+          <div class="row">
+            <div class="lbl">Telefone</div>
+            <div class="val mono"><a href="tel:+551637973780">(16) 3797-3780</a></div>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault(); this.querySelector('.sent').style.display='block'; this.querySelector('button').style.display='none';">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" placeholder="Seu nome completo" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" type="email" placeholder="voce@empresa.com.br" required>
+          </div>
+          <div class="field">
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" placeholder="Conte um pouco sobre o que você precisa"></textarea>
+          </div>
+          <button type="submit" class="btn">Enviar mensagem</button>
+          <p class="sent" style="display:none;font-size:14px;color:var(--green-mid);font-weight:600;">Mensagem registrada — obrigado pelo contato.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" rx="4" fill="#1F3D2B"/>
+        <path d="M9 25V13c0-2 1.5-3.5 3.5-3.5S16 11 16 13" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 25V15c0-2 1.5-3.5 3.5-3.5S25 13 25 15" stroke="#EFE7D8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="name">ECL Mariani Agroenergia</div>
+        <div class="tag">Ribeirão Preto · SP</div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <strong>ECL MARIANI AGROENERGIA LTDA</strong> — CNPJ 67.647.947/0001-60<br>
+      R. Marcos Markarian, 615, Nova Aliança, CEP 14026-583, Ribeirão Preto — SP<br>
+      mariani.junior@eclmariani.com.br · (16) 3797-3780
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
